@@ -1,0 +1,433 @@
+/* Design Refinado - Automé (Vermelho, Amarelo, Preto) */
+:root {
+    --primary: #D31212; /* Vermelho Profundo */
+    --primary-light: #FF3131;
+    --secondary: #FFD700; /* Amarelo Ouro */
+    --accent: #000000;
+    --text-dark: #111111;
+    --text-gray: #4B5563;
+    --bg-light: #F9FAFB;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Roboto', sans-serif; color: var(--text-dark); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+.font-display { font-family: 'Montserrat', sans-serif; }
+
+/* Redução Drástica de Espaçamentos para Design Compacto */
+section { padding-top: 2.5rem !important; padding-bottom: 2.5rem !important; }
+.container { max-width: 1140px; }
+.py-24 { padding-top: 3rem !important; padding-bottom: 3rem !important; }
+.py-20 { padding-top: 2.5rem !important; padding-bottom: 2.5rem !important; }
+.mb-20 { margin-bottom: 2rem !important; }
+.mb-16 { margin-bottom: 1.5rem !important; }
+.gap-16 { gap: 2rem !important; }
+
+/* Header & Nav */
+header { transition: all 0.3s ease; border-bottom: 1px solid rgba(10, 6, 243, 0.05); }
+.nav-link {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.nav-link:hover, .nav-link.active { color: var(--primary); }
+.nav-link::after {
+    content: ''; position: absolute; bottom: -2px; left: 0;
+    width: 0; height: 2px; background: var(--secondary);
+    transition: width 0.3s ease;
+}
+.nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+/* Botões Modernos */
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary) 0%, #990000 100%);
+    color: white !important; font-weight: 800; border-radius: 0.4rem;
+    padding: 0.75rem 1.5rem; font-size: 0.9rem;
+    box-shadow: 0 4px 12px rgba(211, 18, 18, 0.25);
+    transition: all 0.2s ease;
+}
+.btn-secondary {
+    background: var(--secondary);
+    color: black !important; font-weight: 800; border-radius: 0.4rem;
+    padding: 0.6rem 1.2rem; font-size: 0.85rem;
+    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.15);
+    transition: all 0.2s ease;
+}
+.btn-primary:hover, .btn-secondary:hover { transform: translateY(-1px); filter: brightness(1.05); box-shadow: 0 6px 15px rgba(0,0,0,0.1); }
+
+/* Cards Compactos e Elegantes */
+.benefit-card {
+    background: white; padding: 1.25rem !important;
+    border-radius: 0.75rem; border: 1px solid #f0f0f0;
+    transition: all 0.3s ease;
+}
+.benefit-card:hover { border-color: var(--primary); transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.06); }
+.icon-box {
+    width: 2.75rem; height: 2.75rem; border-radius: 0.6rem;
+    background: rgba(211, 18, 18, 0.08); color: var(--primary);
+    margin-bottom: 0.75rem; display: flex; align-items: center; justify-content: center;
+}
+.icon-box i { width: 1.25rem; height: 1.25rem; }
+
+/* Preloader Premium */
+#preloader { 
+    background: radial-gradient(circle at center, #f74e4e 0%, #616060 100%); 
+    z-index: 10000; 
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.8s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.preloader-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo-container {
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.logo-shimmer {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgba(255, 215, 0, 0.2),
+        transparent
+    );
+    transform: skewX(-25deg);
+    animation: shimmer 2.5s infinite;
+}
+
+@keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 200%; }
+}
+
+.progress-container {
+    width: 200px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    width: 0%;
+    box-shadow: 0 0 10px var(--secondary);
+    transition: width 0.3s ease;
+}
+
+.loading-text {
+    margin-top: 1rem;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    opacity: 0.8;
+    animation: pulse-text 2s infinite;
+}
+
+@keyframes pulse-text {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+/* Animação de Bounce para "Humanizado 24h" */
+@keyframes bounce-animation {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.bounce-animation {
+    animation: bounce-animation 1.5s ease-in-out infinite;
+    display: inline-block;
+}
+
+/* Footer Compacto */
+footer { padding-top: 2.5rem !important; padding-bottom: 1rem !important; background: #fff; }
+footer h4 { font-size: 0.75rem; margin-bottom: 1rem !important; }
+footer ul li { margin-bottom: 0.5rem !important; }
+
+/* Ajustes de Tipografia */
+h1 { font-size: 3.5rem !important; line-height: 1.1 !important; margin-bottom: 1rem !important; }
+h2 { font-size: 0.75rem !important; margin-bottom: 0.5rem !important; }
+h3 { font-size: 2.25rem !important; margin-bottom: 1rem !important; }
+p { font-size: 1rem; color: var(--text-white) !important;    }
+
+/* Hero Section */
+#inicio { padding-top: 4rem !important; padding-bottom: 4rem !important; }
+
+/* Responsividade */
+@media (max-width: 768px) {
+    h1 { font-size: 2.25rem !important; }
+    h3 { font-size: 1.75rem !important; }
+    section { padding-top: 2rem !important; padding-bottom: 2rem !important; }
+}
+
+/* Animação de Barra de Progresso Removida - Usando JS para controle fino */
+
+
+/* Melhorias no Header Sticky */
+header {
+    height: auto !important;
+    padding: 1rem 0 !important;
+    transition: all 0.3s ease !important;
+}
+
+header img {
+    max-height: 60px;
+    transition: max-height 0.3s ease;
+}
+
+/* Animação suave para o card de Seguros */
+.benefit-card.group {
+    position: relative;
+}
+
+.benefit-card.group:hover {
+    box-shadow: 0 12px 30px rgba(211, 18, 18, 0.15);
+}
+
+/* Responsividade melhorada */
+@media (max-width: 1024px) {
+    header {
+        padding: 0.75rem 0 !important;
+    }
+    
+    header img {
+        max-height: 50px;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 0.5rem 0 !important;
+    }
+    
+    header img {
+        max-height: 45px;
+    }
+    
+    .container {
+        max-width: 100%;
+        padding: 0 1rem;
+    }
+}
+
+/* Melhorias no formulário para mobile */
+@media (max-width: 640px) {
+    .bg-gradient-to-br {
+        border-radius: 1.5rem !important;
+        padding: 1.5rem !important;
+    }
+    
+    input, button {
+        font-size: 16px !important;
+    }
+}
+
+
+/* Otimizações Mobile Avançadas */
+@media (max-width: 640px) {
+    body {
+        font-size: 14px;
+    }
+    
+    h1 {
+        font-size: 2rem !important;
+        line-height: 1.2 !important;
+        text-align: center;
+    }
+    
+    h2 {
+        font-size: 0.75rem !important;
+        text-align: center;
+    }
+    
+    h3 {
+        font-size: 1.75rem !important;
+        text-align: center;
+    }
+    
+    h4 {
+        font-size: 1.1rem !important;
+    }
+    
+    p {
+        text-align: center;
+    }
+    
+    .nav-link {
+        font-size: 0.7rem;
+    }
+    
+    /* Hero Section Mobile */
+    #inicio {
+        padding-top: 2rem !important;
+        padding-bottom: 2rem !important;
+    }
+    
+    #inicio .flex-col {
+        align-items: center;
+    }
+    
+    .grid {
+        gap: 1.5rem !important;
+    }
+    
+    /* Cards Mobile */
+    .benefit-card {
+        padding: 1.5rem !important;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .icon-box {
+        width: 3rem;
+        height: 3rem;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    /* Formulário Mobile */
+    .bg-gradient-to-br {
+        padding: 1.5rem !important;
+        gap: 1.25rem !important;
+    }
+    
+    .bg-gradient-to-br h2 {
+        font-size: 1.75rem !important;
+        text-align: left;
+    }
+    
+    input, textarea, button {
+        padding: 0.85rem !important;
+        border-radius: 0.6rem !important;
+        min-height: 48px; /* Melhor para toque */
+    }
+    
+    /* Footer Mobile */
+    footer {
+        padding-top: 2rem !important;
+        padding-bottom: 1rem !important;
+        text-align: center;
+    }
+    
+    footer .container > div {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    footer h4 {
+        font-size: 0.85rem !important;
+        margin-top: 1.5rem;
+    }
+    
+    /* Botão WhatsApp Mobile */
+    .btn-secondary {
+        padding: 0.75rem 1.5rem !important;
+        font-size: 0.85rem !important;
+    }
+    
+    /* Scroll Top Button */
+    #scrollTop {
+        width: 45px !important;
+        height: 45px !important;
+        bottom: 1.5rem !important;
+        right: 1.5rem !important;
+    }
+
+    /* Ajuste do Menu Mobile */
+    #mobileMenu a {
+        padding: 10px;
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Otimizações Tablet */
+@media (min-width: 641px) and (max-width: 1024px) {
+    h1 {
+        font-size: 2.5rem !important;
+    }
+    
+    h3 {
+        font-size: 2rem !important;
+    }
+    
+    .grid {
+        gap: 1.5rem !important;
+    }
+    
+    .benefit-card {
+        padding: 1.25rem !important;
+    }
+}
+
+/* Ajustes para evitar zoom em inputs mobile */
+@media (max-width: 768px) {
+    input, textarea, select, button {
+        font-size: 16px !important;
+    }
+}
+
+/* Melhor espaçamento em mobile */
+@media (max-width: 640px) {
+    section {
+        padding-top: 1.5rem !important;
+        padding-bottom: 1.5rem !important;
+    }
+    
+    .container {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+}
+
+/* Animação de Marquee para Rede de Apoio */
+.animate-marquee {
+    animation: marquee 40s linear infinite;
+}
+
+.animate-marquee2 {
+    animation: marquee2 40s linear infinite;
+}
+
+@keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-100%); }
+}
+
+@keyframes marquee2 {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(0%); }
+}
+
+/* Pausar animação ao passar o mouse */
+.relative:hover .animate-marquee,
+.relative:hover .animate-marquee2 {
+    animation-play-state: paused;
+}
+
+.mask-gradient {
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
